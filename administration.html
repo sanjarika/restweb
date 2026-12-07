@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard - Spice Route</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="sr-page">
+
+<!-- Header -->
+<header class="sr-header">
+    <div class="sr-logo">SPICE ROUTE</div>
+
+    <nav class="sr-nav">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="admin.html">Administration</a>
+        <a href="contact.html">Contact Us</a>
+    </nav>
+</header>
+
+<!-- Page Heading -->
+<section class="sr-banner">
+    <h1>Admin Dashboard</h1>
+    <p>Welcome to Spice Route Administration</p>
+</section>
+
+<!-- Dashboard -->
+<main class="sr-container">
+
+    <!-- Statistics -->
+    <section class="sr-stats">
+
+        <div class="sr-stat-card">
+            <h3>Total Food Items</h3>
+            <p id="totalFood">0</p>
+        </div>
+
+        <div class="sr-stat-card">
+            <h3>Total Orders</h3>
+            <p>25</p>
+        </div>
+
+        <div class="sr-stat-card">
+            <h3>Customers</h3>
+            <p>40</p>
+        </div>
+
+    </section>
+
+    <!-- Add Food Form -->
+    <section class="sr-card">
+
+        <h2>Add New Food Item</h2>
+
+        <form class="sr-form" id="foodForm">
+
+            <input type="text" id="foodName"
+                   placeholder="Enter Food Name" required>
+
+            <input type="number" id="foodPrice"
+                   placeholder="Enter Food Price" min="1" required>
+
+            <input type="url" id="foodImage"
+                   placeholder="Enter Image URL (optional)">
+
+            <button type="submit" class="sr-btn">
+                Add Food Item
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Food Management -->
+    <section class="sr-food-list">
+
+        <h2>Food Management</h2>
+
+        <div id="foodItems"></div>
+
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="sr-footer">
+    © 2026 Spice Route Restaurant. All Rights Reserved.
+</footer>
+
+<script>
+
+// Load saved food items
+let foods = JSON.parse(localStorage.getItem("spiceFoods")) || [];
+
+function displayFoods() {
+
+    let foodList = document.getElementById("foodItems");
+
+    foodList.innerHTML = "";
+
+    foods.forEach(function(food, index) {
+
+        let item = document.createElement("div");
+        item.className = "sr-food-item";
+
+        let details = document.createElement("span");
+        details.textContent = food.name + " - ₹" + food.price;
+
+        let deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.className = "sr-delete";
+
+        deleteBtn.onclick = function() {
+            deleteFood(index);
+        };
+
+        item.appendChild(details);
+        item.appendChild(deleteBtn);
+
+        foodList.appendChild(item);
+
+    });
+
+    document.getElementById("totalFood").textContent = foods.length;
+
+}
+
+// Add new food
+document.getElementById("foodForm").addEventListener("submit",
+function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("foodName").value;
+    let price = document.getElementById("foodPrice").value;
+    let image = document.getElementById("foodImage").value;
+
+    foods.push({
+        name: name,
+        price: price,
+        image: image
+    });
+
+    localStorage.setItem("spiceFoods", JSON.stringify(foods));
+
+    displayFoods();
+
+    document.getElementById("foodForm").reset();
+
+    alert("Food item added successfully!");
+
+});
+
+// Delete food
+function deleteFood(index) {
+
+    foods.splice(index, 1);
+
+    localStorage.setItem("spiceFoods", JSON.stringify(foods));
+
+    displayFoods();
+
+}
+
+displayFoods();
+
+</script>
+
+</body>
+</html>

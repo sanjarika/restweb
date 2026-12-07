@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Us - Spice Route</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="sr-page">
+
+<!-- Header -->
+<header class="sr-header">
+
+    <div class="sr-logo">SPICE ROUTE</div>
+
+    <nav class="sr-nav">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="admin.html">Administration</a>
+        <a href="contact.html">Contact Us</a>
+    </nav>
+
+</header>
+
+<!-- Page Heading -->
+<section class="sr-banner">
+
+    <h1>Contact Us</h1>
+    <p>We would love to hear from you!</p>
+
+</section>
+
+<!-- Contact Section -->
+<main class="sr-container">
+
+    <!-- Contact Details -->
+    <section class="sr-card">
+
+        <h2>Get In Touch</h2>
+
+        <div class="sr-contact-info">
+
+            <p>📧 Email: your-email@gmail.com</p>
+
+            <p>📞 Phone: Your Contact Number</p>
+
+            <p>📍 Location: Chennai, Tamil Nadu</p>
+
+        </div>
+
+    </section>
+
+    <!-- Feedback Form -->
+    <section class="sr-card">
+
+        <h2>Send Your Feedback</h2>
+
+        <form class="sr-form" id="feedbackForm">
+
+            <input type="text"
+                   placeholder="Your Name"
+                   required>
+
+            <input type="email"
+                   placeholder="Your Email"
+                   required>
+
+            <textarea
+                placeholder="Your Message"
+                required></textarea>
+
+            <button type="submit" class="sr-btn">
+                Submit Feedback
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="sr-footer">
+
+    © 2026 Spice Route Restaurant. All Rights Reserved.
+
+</footer>
+
+<script>
+
+document.getElementById("feedbackForm").addEventListener(
+    "submit", function(event) {
+
+        event.preventDefault();
+
+        alert("Thank you for your feedback!");
+
+        document.getElementById("feedbackForm").reset();
+
+    }
+);
+
+</script>
+
+</body>
+</html>
+
